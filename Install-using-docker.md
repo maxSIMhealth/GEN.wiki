@@ -1,3 +1,5 @@
+# === WORK IN PROGRES ===
+
 This is a Django stack on Docker with focus on simplicity. The GEN Django application is located in the `app` directory. Since it is mounted into the container, code changes will be automatically applied. All the customizable configuration variables are in the `config` directory.
 
 ## Quick Start
