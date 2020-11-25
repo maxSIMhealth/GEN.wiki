@@ -1,3 +1,5 @@
+# === WORK IN PROGRES ===
+
 ## Dependencies
 - PostgreSQL
 - Python 3.x
@@ -34,7 +36,8 @@
 - Clone this repo and access the repo directory: `cd GEN`
 - Create a virtual environment: `python3 -m venv venv`
 - Activate virtual environment: `source venv/bin/activate`
-- Create a `.env` file based on `conf-templates/env` (read the instructions in the file)
+- Create a `.env` file based on `conf/gen/example.env` (read the instructions in the file): `cp conf/gen/example.env app/.env`
+- Access application directory: `cd app`
 - Install project dependencies: `pip install -r requirements.txt`
 - Generate database: `python manage.py migrate`
 - Create a super user: `python manage.py createsuperuser --username USERNAME --email USER_EMAIL`
