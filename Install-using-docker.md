@@ -1,0 +1,55 @@
+This is a Django stack on Docker with focus on simplicity. The GEN Django application is located in the `app` directory. Since it is mounted into the container, code changes will be automatically applied. All the customizable configuration variables are in the `config` directory.
+
+## Quick Start
+
+If you are in a hurry, just follow these steps:
+
+```bash
+cp config/gen/example.env config/gen/.env
+docker-compose up -d --build
+docker-compose run gen python manage.py migrate
+docker-compose run gen python manage.py collectstatic --no-input -v 2
+```
+
+Wait for a few seconds for the services to be up and running. Then open the app at http://localhost
+
+## Common Tasks
+
+### Shutting Down
+
+``` bash
+docker-compose down
+```
+
+### Load Initial Data
+
+```bash
+docker-compose run gen /bin/sh -c "python manage.py flush; python manage.py migrate"
+docker-compose run gen python manage.py createsuperuser
+```
+
+### View Error Logs
+
+
+``` bash
+docker-compose logs nginx
+docker-compose logs gen
+```
+
+## Cleanup
+
+Remove all unused containers, networks, images (both dangling and unreferenced), and optionally, volumes.
+
+``` bash
+docker system prune -f
+docker system prune -f --volumes
+```
+
+## Production
+
+Before using in production, you **have** to carefully review docker environments configuration files and also GEN's `settings.py` file.
+
+Refer code from [testdriven.io](https://testdriven.io/blog/dockerizing-django-with-postgres-gunicorn-and-nginx/), [rowdybeaver](https://github.com/rowdybeaver/sample-django-docker) and [Docker official docs](https://docs.docker.com/compose/production/) for details on the docker-compose production setup.
+
+## References
+- This docker setup was based on [arocks/django3-asgi-perf](https://github.com/arocks/django3-asgi-perf).
