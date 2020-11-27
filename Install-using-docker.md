@@ -17,6 +17,12 @@ To get GEN up and running, clone this repository and follow these steps:
 
 Wait for a few seconds for the services to be up and running. Then open the app at http://localhost (if running on a local machine) or at your domain.
 
+## Deployment
+Follow the same steps listed above, but make sure to verify these settings on the following files:
+- `config/gen/.env`: set **DEBUG** to False
+- `config/gen/.env`: add domain name to **ALLOWED_HOSTS**
+- `config/nginx/conf.d/default`: change **server_name** to your domain name
+
 ## Common Tasks
 
 ### Shutting Down
