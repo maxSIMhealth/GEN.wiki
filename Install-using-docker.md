@@ -8,16 +8,14 @@ If you don't have docker and docker-compose installed, follow these steps (for U
 - https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
 - https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04
 
-To get GEN up and running, clone this repository and run the following commands:
+To get GEN up and running, clone this repository and follow these steps:
+- Copy and edit the environment settings file: `cp config/gen/example.env config/gen/.env`
+  - If *MUST* review and edit this file. It defines the secret key parameter, database settings, etc.
+- Build and start GEN and NGINX: `docker-compose up -d --build`
+- Run database migration: `docker-compose run gen python manage.py migrate`
+- Collect static files to be served by NGINX: `docker-compose run gen python manage.py collectstatic --no-input -v 2`
 
-```bash
-cp config/gen/example.env config/gen/.env
-docker-compose up -d --build
-docker-compose run gen python manage.py migrate
-docker-compose run gen python manage.py collectstatic --no-input -v 2
-```
-
-Wait for a few seconds for the services to be up and running. Then open the app at http://localhost
+Wait for a few seconds for the services to be up and running. Then open the app at http://localhost (if running on a local machine) or at your domain.
 
 ## Common Tasks
 
