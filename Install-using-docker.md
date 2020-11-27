@@ -1,10 +1,14 @@
-# === WORK IN PROGRES ===
+# === WORK IN PROGRESS ===
 
 This is a Django stack on Docker with focus on simplicity. The GEN Django application is located in the `app` directory. Since it is mounted into the container, code changes will be automatically applied. All the customizable configuration variables are in the `config` directory.
 
 ## Quick Start
 
-If you are in a hurry, just follow these steps:
+If you don't have docker and docker-compose installed, follow these steps (for Ubuntu 20.04):
+- https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
+- https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04
+
+To get GEN up and running, clone this repository and run the following commands:
 
 ```bash
 cp config/gen/example.env config/gen/.env
