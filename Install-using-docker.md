@@ -73,3 +73,7 @@ Refer code from [testdriven.io](https://testdriven.io/blog/dockerizing-django-wi
 
 ## References
 - This docker setup was based on [arocks/django3-asgi-perf](https://github.com/arocks/django3-asgi-perf).
+
+# Development
+
+- Django management commands: `docker-compose run gen python manage.py _commandname_`
