@@ -55,6 +55,16 @@ docker system prune -f
 docker system prune -f --volumes
 ```
 
+## Access docker image
+
+If you need to access one of the docker images for some reason, you can use this command:
+
+```bash
+docker exec -it gen /bin/sh
+```
+
+To access the nginx image, just replace _gen_ with _gen_nginx_.
+
 ## Production
 
 Before using in production, you **have** to carefully review docker environments configuration files and also GEN's `settings.py` file.
