@@ -7,7 +7,7 @@
   - ingress: paths: backend: serviceName
   - ingress: tls: secretName
   - ingress: tls: hosts 
-- Update `templates/configMap.yaml`. Review **ALL** parameters.
+- Update `templates/configmap.yaml`. Review **ALL** parameters.
 - Create a namespace. E.g.: `kubectl create ns gen`
 - Create a secrets file based on `secrets-example`.
   - Review **ALL** parameters.
